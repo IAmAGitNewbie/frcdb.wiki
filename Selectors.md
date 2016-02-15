@@ -14,7 +14,16 @@ Selectors use roughly the following syntax: `select("Type", { property: func(val
 
 A number of custom functions are available:
 
-| **Name **| **Description **| **Property Type **| **Syntax **| |:-------------|:---------------------------------------|:------------------|:-------------------------------------| | db | Queries the datastore directly. | any Java native | `db(condition, value)` | | lt | Performs a less-than (<) test. | Comparable | `lt(value)` | | gt | Performs a greater-than (>) test. | Comparable | `gt(value)` | | eq | Performs an equality (==) test. | Comparable | `eq(value)` | | startsWith | Property starts with string value? | String | `startsWith(value)` | | now | Current time (Java) | n/a | `now()` | | offset | Current time `+/- num` days | n/a | `offset(num), offset(date, num)` | | date | Specific date | n/a | `date(year, month, day)` |
+| **Name **| **Description **| **Property Type **| **Syntax **|
+|:-------------|:---------------------------------------|:------------------|:-------------------------------------|
+| db | Queries the datastore directly. | any Java native | `db(condition, value)` |
+| lt | Performs a less-than (<) test. | Comparable | `lt(value)` |
+| gt | Performs a greater-than (>) test. | Comparable | `gt(value)` |
+| eq | Performs an equality (==) test. | Comparable | `eq(value)` |
+| startsWith | Property starts with string value? | String | `startsWith(value)` |
+| now | Current time (Java) | n/a | `now()` |
+| offset | Current time `+/- num` days | n/a | `offset(num), offset(date, num)` |
+| date | Specific date | n/a | `date(year, month, day)` |
 
 ## Custom Functions
 
@@ -41,4 +50,4 @@ As the native Java Date object cannot be instantiated directly within the sandbo
 
 ### Examples
 
-A selector that selects all ongoing events: select("Game", { endDate: db(">", now()), // select all future-ending events from the db startDate: lt(now()) // filter only those that have already started }); 
+A selector that selects all ongoing events: `select("Game", { endDate: db(">", now()), // select all future-ending events from the db startDate: lt(now()) // filter only those that have already started }); `
